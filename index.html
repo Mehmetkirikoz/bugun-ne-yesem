@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Bugün ne yesem</title>
-<meta name="claude:search" content="Türkçe yemek öneri uygulaması. Evdeki malzemeler buzdolabı rafına eklenir, sağlıklı ya da lezzetli seçilir, uygun tarifler eksik malzemeleriyle listelenir. Sarı ve mor renkli, telefona uygun. Ne pişirsem, tarif bulucu.">
+<meta name="claude:search" content="Türkçe yemek öneri uygulaması. Evdeki malzemeler buzdolabı rafına eklenir, sağlıklı ya da lezzetli seçilir, uygun tarifler eksik malzemeleri ve kalorileriyle listelenir. Kalori sınırı seçilebilir, ücretsiz tarif siteleri listesi vardır. Sarı ve mor renkli, telefona uygun. Ne pişirsem, tarif bulucu.">
 <link rel="manifest" href="./manifest.json">
 <link rel="icon" href="./icon.png">
 <link rel="apple-touch-icon" href="./icon.png">
@@ -63,7 +63,14 @@ h3{font-size:21px;line-height:1.2;margin:14px 0 4px}
 .why{margin:6px 0 0;font-size:15px}
 details{margin-top:8px}
 summary{cursor:pointer;padding:10px 0;font-weight:500}
-details ul{margin:0;padding-left:20px;font-size:15px}
+details ul{margin:0;padding:0;list-style:none;font-size:15px}
+details li{display:flex;justify-content:space-between;gap:14px;padding:7px 0;border-bottom:1px solid var(--line)}
+.kc{flex:none;color:var(--soft)}.note{font-size:14px;color:var(--soft);margin:8px 0}
+.cal{margin:0 0 10px}.cal b{font-size:24px;line-height:1.1}
+.sub2{margin:10px 0 0;font-size:14px;color:var(--soft)}#limits{margin-bottom:14px}
+.sites{background:var(--yolk);color:var(--onyolk)}.sites .in{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:28px 48px}
+.sites ul{list-style:none;margin:0;padding:0}.sites li{border-top:1.5px solid currentColor}
+.sites a{color:inherit;display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:48px;font-weight:700}.sites a span{font-weight:400}.sites p{margin:0 0 14px}
 article a{margin-top:auto;align-self:flex-start;display:inline-flex;align-items:center;min-height:44px;font-weight:700;color:var(--plum)}
 footer{color:var(--soft);font-size:14px}
 @media(max-width:820px){.top .in{grid-template-columns:minmax(0,1fr)}}
@@ -74,7 +81,7 @@ footer{color:var(--soft);font-size:14px}
 <header class="band top"><div class="in">
   <div>
     <h1>Bugün ne yesem?</h1>
-    <p>Evdeki malzemeleri dolaba koy, 1.597 tarif içinden sana uyanları bulayım.</p>
+    <p>Evdeki malzemeleri dolaba koy, 2.922 tarif içinden sana uyanları bulayım.</p>
   </div>
   <div class="fridge">
     <form id="form">
@@ -99,22 +106,51 @@ footer{color:var(--soft);font-size:14px}
 
 <main class="band"><div class="in">
   <h2 id="title" tabindex="-1">Öneriler</h2>
+  <p class="sub2" id="lim-l">Kişi başı kalori (kcal)</p>
+  <div class="row" id="limits" role="group" aria-labelledby="lim-l"></div>
   <p id="status" role="status">Malzemelerini ekle, sonra yukarıdan tercihini seç.</p>
   <div id="list"></div>
 </div></main>
-<footer class="band"><div class="in">Tarifler, puanlar ve kalori bilgisi yemek.com'dan alınır. Sağlık sıralaması malzemelere dayalı bir tahmindir, tıbbi tavsiye değildir. Alerjin varsa tarifin tamamını kontrol et.</div></footer>
+<section class="band sites"><div class="in">
+  <div><h2>Tarifleri kullanılan siteler</h2><p>Aramalar bu ücretsiz sitelerin tariflerinde yapılır.</p><ul>
+    <li><a href="https://yemek.com/tarif/" target="_blank" rel="noopener">yemek.com <span data-n="y">1.457 tarif</span></a></li>
+    <li><a href="https://www.lezzet.com.tr/tarif" target="_blank" rel="noopener">Lezzet <span data-n="l">757 tarif</span></a></li>
+    <li><a href="https://www.droetker.com.tr/tarifler" target="_blank" rel="noopener">Dr. Oetker <span data-n="o">441 tarif</span></a></li>
+    <li><a href="https://www.kevserinmutfagi.com/" target="_blank" rel="noopener">Kevser'in Mutfağı <span data-n="k">267 tarif</span></a></li>
+  </ul></div>
+  <div><h2>Diğer ücretsiz siteler</h2><p>Bunların tarifleri aramada yok, sitelerine gidip bakabilirsin.</p><ul>
+    <li><a href="https://www.nefisyemektarifleri.com/" target="_blank" rel="noopener">Nefis Yemek Tarifleri</a></li>
+    <li><a href="https://cookpad.com/tr" target="_blank" rel="noopener">Cookpad</a></li>
+    <li><a href="https://www.sofra.com.tr/" target="_blank" rel="noopener">Sofra</a></li>
+    <li><a href="https://www.ardaninmutfagi.com/" target="_blank" rel="noopener">Arda'nın Mutfağı</a></li>
+    <li><a href="https://www.refikaninmutfagi.com/" target="_blank" rel="noopener">Refika'nın Mutfağı</a></li>
+    <li><a href="https://www.hurriyet.com.tr/lezizz/" target="_blank" rel="noopener">Hürriyet Lezizz</a></li>
+    <li><a href="https://mutfaksirlari.com/" target="_blank" rel="noopener">Mutfak Sırları</a></li>
+  </ul></div>
+</div></section>
+<footer class="band"><div class="in">Tarif ve puanlar yukarıdaki dört siteden alınır ve onlara aittir. "Tahmini" yazan kaloriler malzeme miktarlarından hesaplanır, gerçek değer farklı olabilir. Diğer kaloriler sitelerin kendi bilgisidir. Sağlık sıralaması malzemelere dayalı bir tahmindir, tıbbi tavsiye değildir. Alerjin varsa tarifin tamamını kontrol et.</div></footer>
 
 <script type="module">
-import { rank } from './match.js';
+import { rank } from './match.js?v=my5x7o9z';
+import { lineCalories } from './kalori.js?v=my5x7o9z';
 {
 const $ = id => document.getElementById(id);
 const QUICK = ['yumurta','domates','biber','soğan','sarımsak','patates','tavuk','kıyma','makarna','pirinç','yoğurt','peynir','süt','havuç','kabak','mercimek'];
 const STAPLES = ['baharat','sıvı yağ','zeytinyağı','tereyağı','un','şeker','salça'];
 let state = { items: [], staples: ['baharat','sıvı yağ','zeytinyağı'] };
 try { const s = JSON.parse(localStorage.getItem('dolap')); if (Array.isArray(s?.items) && Array.isArray(s?.staples)) state = s; } catch {}
-let mode = null, busy = false, recipes = null;
+const SITES = { y: "yemek.com'da", l: "Lezzet'te", k: "Kevser'in Mutfağı'nda", o: "Dr. Oetker'de" };
+const LIMITS = [[0, 'Hepsi'], [200, 'En fazla 200'], [350, 'En fazla 350'], [500, 'En fazla 500']];
+let mode = null, busy = false, recipes = null, limit = 0;
+function drawLimits() {
+  $('limits').replaceChildren(...LIMITS.map(([n, t], i) => {
+    const b = el('button', { type: 'button', textContent: t, onclick: () => { if (busy) return; limit = n; drawLimits(); $('limits').children[i].focus(); if (mode) search(mode, true); } });
+    b.setAttribute('aria-pressed', limit === n);
+    return b;
+  }));
+}
 async function load() {
-  const r = await fetch('./tarifler.json');
+  const r = await fetch('./tarifler.json?v=my5x7o9z');
   if (!r.ok) throw new Error('Tarifler yüklenemedi. Sayfayı yenileyip yeniden dene.');
   return r.json();
 }
@@ -150,19 +186,35 @@ function add(text) {
 }
 function duration(m) { const h = Math.floor(m / 60), r = m % 60; return [h && h + ' sa', r && r + ' dk'].filter(Boolean).join(' '); }
 
+function calories(r) {
+  const p = el('p', { className: 'cal' });
+  if (!r.kcal) { p.textContent = 'Kalori hesaplanamadı'; p.className = 'meta'; return p; }
+  const per = { 'kişi': 'kişi başı', adet: 'adet başı', dilim: 'dilim başı', toplam: 'tamamı' }[r.per];
+  p.append(el('b', { textContent: (r.est ? '≈ ' : '') + r.kcal.toLocaleString('tr') + ' kcal' }), ` ${per}${r.est ? ', tahmini' : ''}`);
+  return p;
+}
 function card(r) {
-  const meta = [r.min && duration(r.min), r.yield, r.cal && r.cal + ' kcal', r.votes && `${r.rating.toLocaleString('tr')} puan (${r.votes} oy)`].filter(Boolean).join(', ');
+  const meta = [r.min && duration(r.min), r.yield, r.votes && `${r.rating.toLocaleString('tr')} puan (${r.votes} oy)`].filter(Boolean).join(', ');
   const n = r.missing.length;
-  const a = el('article', {}, el('h3', { textContent: r.name }), el('p', { className: 'meta', textContent: meta }),
+  const a = el('article', {}, el('h3', { textContent: r.name }), el('p', { className: 'meta', textContent: meta }), calories(r),
     el('p', { className: 'fit', textContent: n ? `${r.used.join(', ')} kullanılıyor` : 'Gereken her şey evde var' }));
   if (n) a.append(el('p', { className: 'miss', textContent: `Eksik ${n}: ${r.missing.join('; ')}` }));
   if (r.why.length) a.append(el('p', { className: 'why', textContent: r.why.join('. ') + '.' }));
-  a.append(el('details', {}, el('summary', { textContent: 'Tüm malzemeler' }), el('ul', {}, ...r.ing.map(i => el('li', { textContent: i })))),
-    el('a', { href: r.url, target: '_blank', rel: 'noopener', textContent: 'Yapılışını yemek.com\'da aç' }));
+  const list = el('ul'), box = el('details', {}, el('summary', { textContent: 'Tüm malzemeler ve kalorileri' }), list);
+  box.addEventListener('toggle', () => {
+    if (!box.open || list.children.length) return;
+    list.append(...r.ing.map(i => {
+      const c = lineCalories(i, r.fried);
+      return el('li', {}, el('span', { textContent: i }), el('span', { className: 'kc', textContent: c === null ? '?' : c < 1 ? '0' : '≈ ' + Math.round(c) + ' kcal' }));
+    }));
+    box.append(el('p', { className: 'note', textContent: 'Satırlardaki kaloriler tarifin tamamı için tahmindir. "?" miktarı belli olmayan malzemedir.' }));
+  });
+  a.append(box,
+    el('a', { href: r.url, target: '_blank', rel: 'noopener', textContent: `Yapılışını ${SITES[r.s]} aç` }));
   return a;
 }
 
-async function search(m) {
+async function search(m, stay = false) {
   if (busy) return;
   if ($('food').value.trim()) { add($('food').value); $('food').value = ''; }
   if (!state.items.length) { say('Önce en az bir malzeme ekle.', true); $('food').focus(); return; }
@@ -171,16 +223,15 @@ async function search(m) {
   $('list').replaceChildren();
   $('title').textContent = m === 'saglikli' ? 'Sağlıklı öneriler' : 'Lezzetli öneriler';
   say('Tariflere bakıyorum.');
-  $('title').focus({ preventScroll: true });
-  $('title').scrollIntoView({ block: 'start' });
+  if (!stay) { $('title').focus({ preventScroll: true }); $('title').scrollIntoView({ block: 'start' }); }
   try {
     recipes ??= await load();
     await new Promise(r => setTimeout(r, 30));
-    const d = { results: rank(recipes, state.items, state.staples, m).slice(0, 30) };
+    const d = { results: rank(limit ? recipes.filter(r => r.cal && r.cal <= limit) : recipes, state.items, state.staples, m).slice(0, 30) };
     $('list').replaceChildren(...d.results.map(card));
-    $('title').scrollIntoView({ block: 'start' });
+    if (!stay) $('title').scrollIntoView({ block: 'start' });
     const full = d.results.filter(r => !r.missing.length).length;
-    say(!d.results.length ? 'Bu malzemelerle uygun tarif bulamadım. Birkaç malzeme daha ekle ya da diğer tercihi dene.'
+    say(!d.results.length ? 'Bu malzemelerle uygun tarif bulamadım. ' + (limit ? 'Kalori sınırını yükselt ya da birkaç malzeme daha ekle.' : 'Birkaç malzeme daha ekle ya da diğer tercihi dene.')
       : `${d.results.length} tarif buldum${full ? `, ${full} tanesi için eksiğin yok` : ''}.`);
   } catch (e) {
     say(e instanceof TypeError ? 'Tarifler yüklenemedi. İnternet bağlantını kontrol edip yeniden dene.' : e.message, true);
@@ -193,6 +244,7 @@ $('form').onsubmit = e => { e.preventDefault(); add($('food').value); $('food').
 $('choice').onclick = e => { const b = e.target.closest('button'); if (b) search(b.dataset.mode); };
 const hot = window.claude?.hot;
 hot?.snapshot?.(() => ({ food: $('food').value }));
+drawLimits();
 const start = d => { if (d?.food) $('food').value = d.food; draw(); };
 hot?.ready ? hot.ready(start) : start(hot?.data);
 }

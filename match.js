@@ -6,10 +6,12 @@ const UNITS = /\b(su bardagi|cay bardagi|cay kasigi|tatli kasigi|yemek kasigi|co
 const TR = { ı: 'i', ş: 's', ğ: 'g', ü: 'u', ö: 'o', ç: 'c', â: 'a', î: 'i', û: 'u' };
 export function norm(s) {
   return s.replace(/İ/g, 'i').toLowerCase().replace(/[ışğüöçâîû]/g, c => TR[c]).replace(/[^a-z0-9]+/g, ' ').trim()
-    .replace(/\b(zeytin|tere) yag/g, '$1yag').replace(/\bkara biber/g, 'karabiber');
+    .replace(/\b(zeytin|tere) yag/g, '$1yag').replace(/\bkara biber/g, 'karabiber')
+    .replace(/\b(zeytin|tere)yag\b/g, '$1yagi').replace(/\bsiviyag/g, 'sivi yag').replace(/\baycicegi yag/g, 'aycicek yag')
+    .replace(/\b(kirmizi|yesil|dolmalik)biber/g, '$1 biber').replace(/\btozseker/g, 'toz seker');
 }
 
-const SUFFIX = new Set(['', 'i', 'u', 'si', 'su', 'ler', 'lar', 'leri', 'lari']);
+const SUFFIX = new Set(['', 'i', 'u', 'si', 'su', 'ler', 'lar', 'leri', 'lari', 'in', 'un', 'nin', 'nun']);
 const SLUG_SUFFIX = new Set([...SUFFIX, 'li', 'lu']);
 const SOFT = { k: 'g', t: 'd', p: 'b' };
 

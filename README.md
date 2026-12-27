@@ -6,4 +6,4 @@ Evdeki malzemeleri yaz, sağlıklı mı lezzetli mi olsun seç, sana uyan tarifl
 
 Kurulum ve giriş gerekmez. Yazdığın malzemeler yalnızca kendi tarayıcında saklanır.
 
-Tarif adları, malzeme listeleri, puanlar ve kalori bilgisi [yemek.com](https://yemek.com)'dan alınmıştır ve onlara aittir. Her tarifin yapılışı kendi sayfasına bağlantı verir. Bu proje yemek.com ile bağlantılı değildir.
+Tarif adları, malzeme listeleri ve puanlar [yemek.com](https://yemek.com), [Lezzet](https://www.lezzet.com.tr), [Dr. Oetker](https://www.droetker.com.tr) ve [Kevser'in Mutfağı](https://www.kevserinmutfagi.com) sitelerinden alınmıştır ve onlara aittir. Her tarifin yapılışı kendi sayfasına bağlantı verir. "Tahmini" yazan kaloriler malzeme miktarlarından hesaplanır. Bu proje bu sitelerle bağlantılı değildir.
