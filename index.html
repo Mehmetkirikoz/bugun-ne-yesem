@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Bugün ne yesem</title>
-<meta name="claude:search" content="Türkçe yemek öneri uygulaması. Evdeki malzemeler buzdolabı rafına eklenir, sağlıklı ya da lezzetli seçilir, uygun tarifler eksik malzemeleri ve kalorileriyle listelenir. Kalori sınırı seçilebilir, ücretsiz tarif siteleri listesi vardır. Sarı ve mor renkli, telefona uygun. Ne pişirsem, tarif bulucu.">
+<meta name="claude:search" content="Türkçe yemek öneri uygulaması. Evdeki malzemeler buzdolabı rafına eklenir, sağlıklı ya da lezzetli seçilir, uygun tarifler eksik malzemeleri kalorileri ve fotoğraflarıyla listelenir. Kalori sınırı seçilebilir, ücretsiz tarif siteleri listesi vardır. Sarı ve mor renkli, telefona uygun. Ne pişirsem, tarif bulucu.">
 <link rel="manifest" href="./manifest.json">
 <link rel="icon" href="./icon.png">
 <link rel="apple-touch-icon" href="./icon.png">
@@ -54,8 +54,10 @@ label{font-weight:700;display:block;margin-bottom:8px}
 #status{color:var(--soft);margin:0;min-height:1.5em}
 #status.err{color:var(--tomato);font-weight:500}
 #list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,310px),1fr));gap:32px 24px;margin-top:22px}
-article{display:flex;flex-direction:column;border-top:6px solid var(--shelf)}
-article img,.noimg{width:100%;aspect-ratio:40/21;object-fit:cover;border-radius:16px;background:var(--yolk);display:block}
+article{display:flex;flex-direction:column}
+article a.pic{display:block;margin:0;width:100%;min-height:0;align-self:stretch}
+.noimg{background:var(--yolk) url(./icon.png) center/auto 88% no-repeat}
+article img,.noimg{width:100%;height:auto;aspect-ratio:40/21;object-fit:cover;border-radius:16px;background:var(--yolk);display:block}
 h3{font-size:21px;line-height:1.2;margin:14px 0 4px}
 .meta{color:var(--soft);font-size:14px;margin:0 0 10px}
 .fit{font-weight:700;margin:0}
@@ -128,11 +130,11 @@ footer{color:var(--soft);font-size:14px}
     <li><a href="https://mutfaksirlari.com/" target="_blank" rel="noopener">Mutfak Sırları</a></li>
   </ul></div>
 </div></section>
-<footer class="band"><div class="in">Tarif ve puanlar yukarıdaki dört siteden alınır ve onlara aittir. "Tahmini" yazan kaloriler malzeme miktarlarından hesaplanır, gerçek değer farklı olabilir. Diğer kaloriler sitelerin kendi bilgisidir. Sağlık sıralaması malzemelere dayalı bir tahmindir, tıbbi tavsiye değildir. Alerjin varsa tarifin tamamını kontrol et.</div></footer>
+<footer class="band"><div class="in">Tarif, fotoğraf ve puanlar yukarıdaki dört siteden alınır ve onlara aittir. "Tahmini" yazan kaloriler malzeme miktarlarından hesaplanır, gerçek değer farklı olabilir. Diğer kaloriler sitelerin kendi bilgisidir. Sağlık sıralaması malzemelere dayalı bir tahmindir, tıbbi tavsiye değildir. Alerjin varsa tarifin tamamını kontrol et.</div></footer>
 
 <script type="module">
-import { rank } from './match.js?v=my5x7o9z';
-import { lineCalories } from './kalori.js?v=my5x7o9z';
+import { rank } from './match.js?v=my5xkgbs';
+import { lineCalories } from './kalori.js?v=my5xkgbs';
 {
 const $ = id => document.getElementById(id);
 const QUICK = ['yumurta','domates','biber','soğan','sarımsak','patates','tavuk','kıyma','makarna','pirinç','yoğurt','peynir','süt','havuç','kabak','mercimek'];
@@ -150,7 +152,7 @@ function drawLimits() {
   }));
 }
 async function load() {
-  const r = await fetch('./tarifler.json?v=my5x7o9z');
+  const r = await fetch('./tarifler.json?v=my5xkgbs');
   if (!r.ok) throw new Error('Tarifler yüklenemedi. Sayfayı yenileyip yeniden dene.');
   return r.json();
 }
@@ -193,10 +195,20 @@ function calories(r) {
   p.append(el('b', { textContent: (r.est ? '≈ ' : '') + r.kcal.toLocaleString('tr') + ' kcal' }), ` ${per}${r.est ? ', tahmini' : ''}`);
   return p;
 }
+function photo(r) {
+  const none = () => el('div', { className: 'noimg' });
+  if (!r.img) return none();
+  const img = el('img', { alt: '', loading: 'lazy', decoding: 'async', width: 600, height: 315 });
+  img.onerror = () => img.replaceWith(none());
+  img.src = r.img;
+  const a = el('a', { className: 'pic', href: r.url, target: '_blank', rel: 'noopener', tabIndex: -1 }, img);
+  a.setAttribute('aria-hidden', 'true');
+  return a;
+}
 function card(r) {
   const meta = [r.min && duration(r.min), r.yield, r.votes && `${r.rating.toLocaleString('tr')} puan (${r.votes} oy)`].filter(Boolean).join(', ');
   const n = r.missing.length;
-  const a = el('article', {}, el('h3', { textContent: r.name }), el('p', { className: 'meta', textContent: meta }), calories(r),
+  const a = el('article', {}, photo(r), el('h3', { textContent: r.name }), el('p', { className: 'meta', textContent: meta }), calories(r),
     el('p', { className: 'fit', textContent: n ? `${r.used.join(', ')} kullanılıyor` : 'Gereken her şey evde var' }));
   if (n) a.append(el('p', { className: 'miss', textContent: `Eksik ${n}: ${r.missing.join('; ')}` }));
   if (r.why.length) a.append(el('p', { className: 'why', textContent: r.why.join('. ') + '.' }));

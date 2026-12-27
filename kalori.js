@@ -1,6 +1,6 @@
 // Malzeme miktarlarından yaklaşık kalori hesabı.
 // Değerler yaygın besin tablolarındaki yuvarlak ortalamalardır (kcal / 100 g).
-import { norm, sameWord } from './match.js?v=my5x7o9z';
+import { norm, sameWord } from './match.js?v=my5xkgbs';
 
 // [adlar, kcal/100g, 1 adet kaç gram, 1 su bardağı kaç gram, 1 paket/kutu kaç gram]
 const FOODS = [
